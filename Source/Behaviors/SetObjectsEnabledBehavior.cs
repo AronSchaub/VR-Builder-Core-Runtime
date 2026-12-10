@@ -77,7 +77,7 @@ namespace VRBuilder.Core.Behaviors
             /// </summary>
             [DataMember]
             [HideInProcessInspector]
-            public bool SetEnabled { get; set; }
+            public bool SetEnabled { get; set; } = true;
 
             /// <summary>
             /// If <c>true</c>, the enabled state of the objects is reverted when the step is deactivated.
