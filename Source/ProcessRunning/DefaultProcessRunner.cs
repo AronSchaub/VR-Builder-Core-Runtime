@@ -176,7 +176,11 @@ namespace VRBuilder.Core.ProcessRunning
         /// <inheritdoc/>
         public void OnSceneUnloaded(string sceneName)
         {
-            events = null;
+            // Without a configuration, keep the default of resetting the events.
+            if (configuration is null || configuration.ResetEventsOnSceneUnload)
+            {
+                events = null;
+            }
         }
 
         /// <inheritdoc/>
