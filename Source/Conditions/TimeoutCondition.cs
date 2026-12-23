@@ -31,7 +31,7 @@ namespace VRBuilder.Core.Conditions
         {
             if (timeout < 0f)
             {
-                ForwardingLogger.LogWarningFormat("DelayTime has to be zero or positive, but it was {0}. Setting to 0 instead.", timeout);
+                ForwardingLogger.LogWarningFormat("Timeout of TimeoutCondition has to be zero or positive, but it was {0}. Setting to 0 instead.", timeout);
                 timeout = 0f;
             }
 

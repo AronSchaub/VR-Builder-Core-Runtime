@@ -44,8 +44,8 @@ namespace VRBuilder.Core.Helpers
         /// <returns>
         /// An engine-native instance ID unique to this live object
         /// (<c>GetInstanceID</c> in Unity, <c>GetInstanceId</c> in Godot).
-        /// Returns <c>0</c> if the object cannot be resolved to an engine-specific instance.
-        /// this could admittedly cause shadowing in edge casing 
+        /// <c>0</c> means "no identity": the object cannot be resolved to an engine-specific instance.
+        /// Two objects with no identity are not known to be the same instance.
         /// </returns>
         ulong GetIdentity(ISceneObject obj);
     }

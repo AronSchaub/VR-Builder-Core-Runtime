@@ -187,7 +187,7 @@ namespace VRBuilder.Core.Behaviors
 
                 if (Data.IsAboveUser)
                 {
-                    Data.ConfettiPosition.Value.CreateConfettiMachineAboveUser();
+                    Data.ConfettiPosition.Value.CreateConfettiMachineAboveUser(distanceAboveUser);
                 }
                 else
                 {
