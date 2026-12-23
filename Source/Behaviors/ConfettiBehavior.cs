@@ -185,13 +185,14 @@ namespace VRBuilder.Core.Behaviors
                     return;
                 }
 
+                Data.ConfettiPosition.Value.ConfettiMachineCreatedAction += OnConfettiMachineCreated;
+
                 if (Data.IsAboveUser)
                 {
                     Data.ConfettiPosition.Value.CreateConfettiMachineAboveUser(distanceAboveUser);
                 }
                 else
                 {
-                    Data.ConfettiPosition.Value.ConfettiMachineCreatedAction += OnConfettiMachineCreated;
                     Data.ConfettiPosition.Value.CreateConfettiMachine();
                 }
 
