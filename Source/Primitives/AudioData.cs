@@ -46,7 +46,7 @@ namespace VRBuilder.Core.Primitives
         /// <summary>
         /// <c>true</c> if the clip contains non-empty raw audio data.
         /// </summary>
-        public bool HasAudio => audioClip is { RawAudioData: { Length: > 0 } };
+        public bool HasAudio => audioClip is { RawAudioData: { Length: > 0 } } || !string.IsNullOrEmpty(clipData) || audioClip?.RawAudioClip != null;
 
         /// <summary>
         /// <c>true</c> while the clip is being loaded.
