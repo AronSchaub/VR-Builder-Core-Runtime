@@ -17,6 +17,7 @@ using VRBuilder.Core.Primitives;
 using VRBuilder.Core.Properties;
 using VRBuilder.Core.RestrictiveEnvironment;
 using VRBuilder.Core.Runtime.Registry;
+using VRBuilder.Core.Utils.Logging;
 using VRBuilder.Core.SceneObjects;
 using VRBuilder.Core.StepLocking;
 using VRBuilder.Core.Utils;
@@ -322,7 +323,7 @@ namespace VRBuilder.Core
             Data.Behaviors = new BehaviorCollection();
             Data.Name = name;
 
-            if (ServiceRegistry.Get<IRuntimeService>().LifeCycleLogging.LogSteps)
+            if (LifeCycleLoggingSettings.Current.LogSteps)
             {
                 LifeCycle.StageChanged += (sender, args) => { ForwardingLogger.LogFormat($"{ConsoleUtils.GetTabs()}<b>Step</b> <i>'{Data.Name}'</i> is <b>{LifeCycle.Stage}</b>.\n"); };
             }

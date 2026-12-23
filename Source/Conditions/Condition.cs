@@ -8,6 +8,7 @@ using System.Runtime.Serialization;
 using VRBuilder.Core.Configuration;
 using VRBuilder.Core.RestrictiveEnvironment;
 using VRBuilder.Core.Runtime.Registry;
+using VRBuilder.Core.Utils.Logging;
 using VRBuilder.Core.Utils;
 using VRBuilder.Utils;
 
@@ -24,7 +25,7 @@ namespace VRBuilder.Core.Conditions
         /// </summary>
         protected Condition()
         {
-            if (ServiceRegistry.Get<IRuntimeService>().LifeCycleLogging.LogConditions)
+            if (LifeCycleLoggingSettings.Current.LogConditions)
             {
                 LifeCycle.StageChanged += (sender, args) => { ForwardingLogger.LogFormat($"{ConsoleUtils.GetTabs(2)}<b>Condition</b> <i>'{Data.Name} ({GetType().Name})'</i> is <b>{LifeCycle.Stage}</b>.\n"); };
             }

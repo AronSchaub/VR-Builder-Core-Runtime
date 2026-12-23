@@ -13,6 +13,7 @@ using VRBuilder.Core.EntityOwners;
 using VRBuilder.Core.EntityOwners.ParallelEntityCollection;
 using VRBuilder.Core.Exceptions;
 using VRBuilder.Core.Runtime.Registry;
+using VRBuilder.Core.Utils.Logging;
 using VRBuilder.Core.Utils;
 
 namespace VRBuilder.Core
@@ -254,7 +255,7 @@ namespace VRBuilder.Core
                 Data.Steps.Add(firstStep);
             }
 
-            if (ServiceRegistry.Get<IRuntimeService>().LifeCycleLogging.LogChapters)
+            if (LifeCycleLoggingSettings.Current.LogChapters)
             {
                 LifeCycle.StageChanged += (sender, args) => { ForwardingLogger.LogFormat($"<b>Chapter</b> <i>'{Data.Name}'</i> is <b>{LifeCycle.Stage.ToString()}</b>.\n"); };
             }

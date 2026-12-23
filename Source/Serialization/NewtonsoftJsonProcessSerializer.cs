@@ -5,6 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -184,6 +185,25 @@ namespace VRBuilder.Core.Serialization.NewtonsoftJson
         // TODO this must be a serializer for each engine like the forward logger
         internal class ProcessSerializationBinder : DefaultSerializationBinder
         {
+#nullable enable
+            public override void BindToName(Type serializedType, out string? assemblyName, out string? typeName)
+            {
+                base.BindToName(serializedType, out assemblyName, out typeName);
+
+                // Only types of this assembly get the VR Builder name. Other assemblies keep theirs.
+                if (serializedType.Assembly == HostAssembly && serializedType.FullName?.StartsWith("VRBuilder") == true)
+                {
+                    assemblyName = "VRBuilder.Core";
+                }
+
+                // Generic arguments carry their own assembly name, so the whole name is rebuilt.
+                if (typeName?.Contains("[VRBuilder.") == true)
+                {
+                    typeName = BuildTypeName(serializedType);
+                }
+            }
+#nullable restore
+
             public override Type BindToType(string assemblyName, string typeName)
             {
                 if (typeName == "VRBuilder.Core.Editor.UI.Drawers.Metadata.ReorderableElementMetadata")
@@ -191,9 +211,9 @@ namespace VRBuilder.Core.Serialization.NewtonsoftJson
                     return typeof(ReorderableElementMetadata);
                 }
 
-                if (typeName.StartsWith("VRBuilder"))
+                if (typeName.StartsWith("VRBuilder") || typeName.Contains("[VRBuilder."))
                 {
-                    return Type.GetType(typeName+", "+assemblyName);
+                    return ResolveVRBuilderType(typeName, assemblyName);
                 }
                 if (typeName.StartsWith("TinkerFlow"))
                 {
@@ -204,6 +224,85 @@ namespace VRBuilder.Core.Serialization.NewtonsoftJson
 
                 return base.BindToType(assemblyName, typeName);
             }
+
+#nullable enable
+            private static Assembly HostAssembly => typeof(ProcessSerializationBinder).Assembly;
+
+            // Builds the type name with the VR Builder assembly name for every VR Builder type,
+            // including generic arguments and array elements. Other assemblies keep their name.
+            private static string BuildTypeName(Type type)
+            {
+                if (type.IsArray)
+                {
+                    return BuildTypeName(type.GetElementType()!) + "[" + new string(',', type.GetArrayRank() - 1) + "]";
+                }
+
+                if (type.IsGenericType)
+                {
+                    string arguments = string.Join(",", type.GetGenericArguments()
+                        .Select(argument => $"[{BuildTypeName(argument)}, {GetAssemblyNameForTypeName(argument)}]"));
+                    return $"{type.GetGenericTypeDefinition().FullName}[{arguments}]";
+                }
+
+                return type.FullName!;
+            }
+
+            private static string GetAssemblyNameForTypeName(Type type)
+            {
+                if (type.Assembly == HostAssembly && type.FullName?.StartsWith("VRBuilder") == true)
+                {
+                    return "VRBuilder.Core";
+                }
+
+                return type.Assembly.GetName().Name!;
+            }
+
+            // Resolves a VR Builder type without loading any assembly. Files from another project
+            // name the host project, so the named assembly is used only when it is already loaded.
+            // Then the binder's assembly is tried, then all loaded assemblies. Generic arguments use the same rules.
+            private static Type? ResolveVRBuilderType(string typeName, string assemblyName)
+            {
+                return Type.GetType(typeName + ", " + assemblyName, FindLoadedAssembly, FindLoadedType, false);
+            }
+
+            private static Assembly? FindLoadedAssembly(AssemblyName name)
+            {
+                if (name.Name == HostAssembly.GetName().Name)
+                {
+                    return HostAssembly;
+                }
+
+                foreach (Assembly loaded in AppDomain.CurrentDomain.GetAssemblies())
+                {
+                    if (loaded.GetName().Name == name.Name)
+                    {
+                        return loaded;
+                    }
+                }
+
+                return HostAssembly;
+            }
+
+            private static Type? FindLoadedType(Assembly? assembly, string typeName, bool ignoreCase)
+            {
+                Type? type = assembly?.GetType(typeName, false, ignoreCase);
+                if (type is not null)
+                {
+                    return type;
+                }
+
+                foreach (Assembly loaded in AppDomain.CurrentDomain.GetAssemblies())
+                {
+                    type = loaded.GetType(typeName, false, ignoreCase);
+                    if (type is not null)
+                    {
+                        return type;
+                    }
+                }
+
+                return null;
+            }
+#nullable restore
         }
     }
 }

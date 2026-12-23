@@ -5,6 +5,7 @@
 using System.Runtime.Serialization;
 using VRBuilder.Core.Configuration;
 using VRBuilder.Core.Runtime.Registry;
+using VRBuilder.Core.Utils.Logging;
 using VRBuilder.Utils;
 
 namespace VRBuilder.Core.Behaviors
@@ -27,7 +28,7 @@ namespace VRBuilder.Core.Behaviors
         /// </summary>
         protected Behavior()
         {
-            if (ServiceRegistry.Get<IRuntimeService>().LifeCycleLogging.LogBehaviors)
+            if (LifeCycleLoggingSettings.Current.LogBehaviors)
             {
                 LifeCycle.StageChanged += (sender, args) => { ForwardingLogger.LogFormat($"{ConsoleUtils.GetTabs(2)}<b>Behavior</b> <i>'{Data.Name} ({GetType().Name})'</i> is <b>{LifeCycle.Stage}</b>.\n"); };
             }

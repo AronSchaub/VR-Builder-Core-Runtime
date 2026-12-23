@@ -14,6 +14,7 @@ using VRBuilder.Core.EntityOwners;
 using VRBuilder.Core.EntityOwners.ParallelEntityCollection;
 using VRBuilder.Core.RestrictiveEnvironment;
 using VRBuilder.Core.Runtime.Registry;
+using VRBuilder.Core.Utils.Logging;
 using VRBuilder.Utils;
 
 namespace VRBuilder.Core
@@ -198,7 +199,7 @@ namespace VRBuilder.Core
             Data.Conditions = new List<ICondition>();
             Data.TargetStepReference.Set(null);
 
-            if (ServiceRegistry.Get<IRuntimeService>().LifeCycleLogging.LogTransitions)
+            if (LifeCycleLoggingSettings.Current.LogTransitions)
             {
                 LifeCycle.StageChanged += (sender, args) =>
                 {
