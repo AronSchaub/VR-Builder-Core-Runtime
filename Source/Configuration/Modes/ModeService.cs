@@ -17,7 +17,7 @@ namespace VRBuilder.Core.Configuration.Modes
                 if (ModeHandler is null)
                 {
                     ForwardingLogger.LogWarning("ModeHandler is not set. New default mode will be used.");
-                    return new Mode("Default", new WhitelistTypeRule<IOptional>());
+                    return new Mode("Default", new AcceptlistTypeRule<IOptional>());
                 }
                 return ModeHandler.CurrentMode;
             }

@@ -10,7 +10,7 @@ namespace VRBuilder.Core.Configuration.Modes
     /// All listed types will be valid.
     /// </summary>
     /// <typeparam name="TBase">Type which can be filtered.</typeparam>
-    public class WhitelistTypeRule<TBase> : ListTypeRule<WhitelistTypeRule<TBase>, TBase>
+    public class AcceptlistTypeRule<TBase> : ListTypeRule<AcceptlistTypeRule<TBase>, TBase>
     {
         /// <inheritdoc />
         protected override bool IsQualifiedByPredicate(Type type)

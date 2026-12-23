@@ -12,7 +12,7 @@ namespace VRBuilder.Core.Configuration.Modes
     /// All listed types will be invalid.
     /// </summary>
     /// <typeparam name="TBase">Type which can be filtered.</typeparam>
-    public class BlacklistTypeRule<TBase> : ListTypeRule<BlacklistTypeRule<TBase>, TBase>
+    public class BlocklistTypeRule<TBase> : ListTypeRule<BlocklistTypeRule<TBase>, TBase>
     {
         /// <inheritdoc />
         protected override bool IsQualifiedByPredicate(Type type)
